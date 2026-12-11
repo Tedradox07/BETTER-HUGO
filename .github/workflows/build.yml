@@ -1,0 +1,25 @@
+name: Build Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Build with Gradle
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew build
+          else
+            cd */ && chmod +x ./gradlew && ./gradlew build
+          fi
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: HugoUtils-Mod
+          path: "**/build/libs/*.jar"
