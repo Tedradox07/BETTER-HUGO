@@ -33,7 +33,7 @@ public final class HudRenderer {
 
     public static void renderHud(GuiGraphicsExtractor graphics, float tickDelta) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null || client.options.hideGui || client.gui.screen() instanceof HudEditorScreen) {
+        if (client.player == null || client.gui.screen() instanceof HudEditorScreen) {
             return;
         }
         for (HudElement element : HudElement.values()) {
