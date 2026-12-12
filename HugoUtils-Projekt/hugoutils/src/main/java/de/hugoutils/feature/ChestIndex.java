@@ -130,7 +130,7 @@ public final class ChestIndex {
         if (server != null) {
             return server.ip.toLowerCase(Locale.ROOT);
         }
-        return client.isSingleplayer() ? "singleplayer" : "unknown";
+        return client.hasSingleplayerServer() ? "singleplayer" : "unknown";
     }
 
     private static void store(Minecraft client, Click click, ChestMenu handler) {
@@ -154,9 +154,7 @@ public final class ChestIndex {
             add(entry, stack);
             ItemContainerContents inside = stack.get(DataComponents.CONTAINER);
             if (inside != null) {
-                for (ItemStack content : inside.nonEmptyItems()) {
-                    add(entry, content);
-                }
+                inside.nonEmptyItemCopyStream().forEach(content -> add(entry, content));
             }
         }
 

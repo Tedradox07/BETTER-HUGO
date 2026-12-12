@@ -63,9 +63,8 @@ public final class TooltipFeature {
             return;
         }
         Map<String, Long> totals = new LinkedHashMap<>();
-        for (ItemStack content : container.nonEmptyItems()) {
-            totals.merge(content.getHoverName().getString(), (long) content.getCount(), Long::sum);
-        }
+        container.nonEmptyItemCopyStream()
+                .forEach(content -> totals.merge(content.getHoverName().getString(), (long) content.getCount(), Long::sum));
         if (totals.isEmpty()) {
             return;
         }
