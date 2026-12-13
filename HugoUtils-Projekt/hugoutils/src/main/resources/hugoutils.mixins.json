@@ -1,8 +1,0 @@
-{
-  "required": true,
-  "package": "de.hugoutils.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": [
-    "AbstractContainerScreenMixin"
-  ]
-}
